@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #fbfaf7; color: #111010; font-family: "Neue Haas Unica", "Neue Haas Unica Pro", "Schibsted Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: oklch(0.55 0.2 145); }
+  ::selection { background: oklch(0.62 0.22 145); color: #fff; }
+</style>
+</helmet>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#111010"/><text x="50" y="58" font-family="Helvetica, sans-serif" font-size="22" font-weight="700" fill="#fbfaf7" text-anchor="middle">PROM</text></svg></template>
+<div style="min-height: 100vh; overflow-x: hidden;">
+
+  <header style="position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 14px 28px; background: #fbfaf7; border-bottom: 1px solid rgba(17,16,16,0.12);">
+    <a href="#top" style="display: flex; align-items: baseline; gap: 10px;">
+      <span style="font-size: 20px; font-weight: 700; letter-spacing: -0.04em;">PROM</span>
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(17,16,16,0.55);">Stichting Art Collective</span>
+    </a>
+    <nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; font-size: 14px; font-weight: 500; letter-spacing: -0.01em;">
+      <a href="#work">{{ nav1 }}</a>
+      <a href="#about">{{ nav2 }}</a>
+      <a href="#anbi">ANBI</a>
+      <a href="#contact">Contact</a>
+      <button onClick="{{ toggleLang }}" style="padding: 5px 9px; border: 1px solid rgba(17,16,16,0.25); border-radius: 3px; background: none; font: inherit; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; cursor: pointer; color: inherit;" style-hover="border-color: #111010; background: #111010; color: #fbfaf7;">{{ langLabel }}</button>
+      <a href="#support" style="padding: 9px 16px; border-radius: 3px; background: oklch(0.62 0.22 145); color: #fff; font-weight: 600;" style-hover="background: #111010; color: #fff;">{{ donateShort }}</a>
+    </nav>
+  </header>
+
+  <section id="top" style="position: relative; min-height: min(88vh, 880px); background: #0b0a0a; color: #fbfaf7;">
+    <img src="assets/detours-13.jpg" alt="Detours in the dumbwaiter, installation view" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+    <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,8,8,0.78) 0%, rgba(8,8,8,0.15) 55%, rgba(8,8,8,0.35) 100%);"></div>
+    <div style="position: relative; min-height: min(88vh, 880px); display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding: 40px 28px 34px; box-sizing: border-box;">
+      <span style="align-self: flex-start; padding: 7px 12px; background: oklch(0.62 0.22 145); color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;">{{ heroKicker }}</span>
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px;">
+        <h1 style="margin: 0; max-width: 22ch; font-size: clamp(50px, 8.4vw, 128px); line-height: 0.9; letter-spacing: -0.05em; font-weight: 700; text-wrap: balance;">{{ heroTitle }}</h1>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(251,250,247,0.7);">DETOURS IN THE DUMBWAITER — DOCKS DORA, TURIN</span>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); border-bottom: 1px solid rgba(17,16,16,0.12);">
+    <p style="margin: 0; padding: 40px 28px; border-right: 1px solid rgba(17,16,16,0.12); font-size: clamp(19px, 2vw, 28px); line-height: 1.32; letter-spacing: -0.025em; font-weight: 500;">{{ heroLede }}</p>
+    <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: 40px 28px;">
+      <p style="margin: 0; max-width: 46ch; font-size: 16px; line-height: 1.55; color: rgba(17,16,16,0.68);">{{ heroSub }}</p>
+      <a href="#support" style="align-self: flex-start; font-size: 16px; font-weight: 600; border-bottom: 2px solid oklch(0.62 0.22 145);">{{ donateLong }} →</a>
+    </div>
+  </section>
+
+  <section id="detours" style="background: #0b0a0a; color: #fbfaf7; padding: 72px 0 0;">
+    <div style="padding: 0 28px;">
+      <span style="display: inline-block; margin-bottom: 20px; padding: 6px 11px; background: oklch(0.62 0.22 145); color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;">{{ detoursKicker }}</span>
+      <h2 style="margin: 0; max-width: 20ch; font-size: clamp(36px, 5.2vw, 84px); line-height: 0.92; letter-spacing: -0.045em; font-weight: 700; text-wrap: balance;">Detours in the dumbwaiter</h2>
+      <dl style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px 32px; margin: 36px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.6; letter-spacing: 0.03em;">
+        <div>
+          <dt style="color: rgba(251,250,247,0.5); text-transform: uppercase;">{{ labelVenue }}</dt>
+          <dd style="margin: 6px 0 0;">Docks Dora: Via Valprato, 68 — Torino</dd>
+        </div>
+        <div>
+          <dt style="color: rgba(251,250,247,0.5); text-transform: uppercase;">{{ labelPerformance }}</dt>
+          <dd style="margin: 6px 0 0;">1 July 2026, 8.30 pm (for a 9.00 start)</dd>
+        </div>
+        <div>
+          <dt style="color: rgba(251,250,247,0.5); text-transform: uppercase;">{{ labelExhibition }}</dt>
+          <dd style="margin: 6px 0 0;">2 July 2026 — 15 July 2026 (by appointment only)</dd>
+        </div>
+      </dl>
+      <p style="margin: 44px 0 48px; max-width: 40ch; font-size: clamp(18px, 1.7vw, 24px); line-height: 1.35; letter-spacing: -0.02em; color: rgba(251,250,247,0.72);">{{ detoursIntro }}</p>
+    </div>
+
+    <img src="assets/detours-9.jpg" alt="Detours in the dumbwaiter, installation view at Docks Dora, Turin" style="width: 100%; height: min(72vh, 700px); object-fit: cover; display: block;">
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 48px; padding: 56px 28px 0;">
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <h3 style="margin: 0; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 700;">Sublunary-superlunary</h3>
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.03em; color: rgba(251,250,247,0.55);">An original sound composition and video installation by Federico Pozuelo and Javier Ruiz del Río.</p>
+        <p style="margin: 0; max-width: 56ch; font-size: 16px; line-height: 1.6; color: rgba(251,250,247,0.78);">Adapting the methods of early filmmaking, this project dwells in experiences of self-estrangement, making use of sound and image developed in a somewhat autonomous fashion. As a sound piece, Sublunary-superlunary moves between the superficiality of French incidental music—the background of low-quality internet content—and the demandingness of sonic art. To achieve this effect, Pozuelo and Ruiz del Río resorted to iterative spatial re-amplification, transforming what were pandering scores into a shilling cascade of spectral waves.</p>
+        <p style="margin: 0; max-width: 56ch; font-size: 16px; line-height: 1.6; color: rgba(251,250,247,0.78);">The companion video piece, displayed in the event’s aftermath, takes place in Docks Dora (Turin), one of the industrial spaces where these sonic actions occurred. Taken together, the composition and video-installation hope to explore how today, in an era marked by the collapse of shared references, one is forced to develop rhetorical or aesthetic patch-ups to keep things hanging together.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <h3 style="margin: 0; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 700; text-wrap: balance;">“...(And) finally, dust. A whole lifetime, really.”</h3>
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.7; letter-spacing: 0.03em; color: rgba(251,250,247,0.55);">A scene conceived and performed by Nolwenn Salaün.<br>Sandberg Instituut, Critical Studies, 2017.</p>
+        <p style="margin: 0; max-width: 56ch; font-size: 16px; line-height: 1.6; color: rgba(251,250,247,0.78);">This act directs our eyes to the walls that contain us, to our need to find a place and the drive, having found a hidden door, to go through and out. The title is inspired by a passage from Samuel Beckett’s Mercier &amp; Camier, where readers follow the duo as they attempt to leave town. Like the endless obstacles and distractions that slow these characters in their escape, constantly throwing them off course in an ever-thickening fog, Salaün presents the spectator with things moved and gone that, at the same time, remain stuck to their surroundings. Visitors will be able to catch sight of these scenes before and after the performance.</p>
+      </div>
+    </div>
+
+    <div style="padding: 48px 28px 72px;">
+      <h4 style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(251,250,247,0.5);">{{ creditsLabel }}</h4>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 32px;">
+        <sc-for list="{{ credits }}" as="c" hint-placeholder-count="6">
+          <div style="display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid rgba(251,250,247,0.18); font-size: 15px;">
+            <span style="color: rgba(251,250,247,0.55);">{{ c.role }}</span>
+            <span style="text-align: right;">{{ c.name }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" style="padding: 72px 28px 96px;">
+    <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 8px;">
+      <h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 48px); line-height: 1; letter-spacing: -0.035em; font-weight: 700;">{{ workTitle }}</h2>
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(17,16,16,0.5);">{{ workHint }}</span>
+    </div>
+
+    <sc-for list="{{ projects }}" as="p" hint-placeholder-count="4">
+      <div style="border-top: 1px solid rgba(17,16,16,0.16);">
+        <div onClick="{{ p.toggle }}" style="display: grid; grid-template-columns: 3ch minmax(0, 1.4fr) minmax(0, 1fr) 3ch; gap: 12px 20px; align-items: center; padding: 22px 0; cursor: pointer;" style-hover="color: oklch(0.5 0.19 145);">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: rgba(17,16,16,0.45);">{{ p.num }}</span>
+          <h3 style="margin: 0; font-size: clamp(22px, 2.6vw, 38px); line-height: 1; letter-spacing: -0.035em; font-weight: 700;">{{ p.title }}</h3>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(17,16,16,0.55);">{{ p.meta }}</span>
+          <span style="font-size: 22px; text-align: right; color: rgba(17,16,16,0.55);">{{ p.sign }}</span>
+        </div>
+
+        <sc-if value="{{ p.open }}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 0 0 40px;">
+            <sc-if value="{{ p.hasImages }}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; margin-bottom: 24px;">
+                <sc-for list="{{ p.images }}" as="im" hint-placeholder-count="0">
+                  <img src="{{ im.src }}" alt="{{ im.alt }}" style="height: min(52vh, 460px); width: auto; flex: 0 0 auto; object-fit: cover; display: block; background: #ececec; scroll-snap-align: start;">
+                </sc-for>
+              </div>
+            </sc-if>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; align-items: start;">
+              <div style="display: flex; flex-direction: column; gap: 14px; max-width: 58ch; font-size: 16px; line-height: 1.6;">
+                <sc-for list="{{ p.paras }}" as="t" hint-placeholder-count="3">
+                  <p style="margin: 0;">{{ t.text }}</p>
+                </sc-for>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 14px;">
+                <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.9; letter-spacing: 0.03em; color: rgba(17,16,16,0.55);">
+                  <sc-for list="{{ p.notes }}" as="n" hint-placeholder-count="3">
+                    <span style="display: block;">{{ n.text }}</span>
+                  </sc-for>
+                </p>
+                <sc-if value="{{ p.linkUrl }}" hint-placeholder-val="{{ false }}">
+                  <a href="{{ p.linkUrl }}" target="_blank" style="align-self: flex-start; font-size: 16px; font-weight: 600; border-bottom: 2px solid oklch(0.62 0.22 145);">{{ p.linkLabel }}</a>
+                </sc-if>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </sc-for>
+    <div style="border-top: 1px solid rgba(17,16,16,0.16);"></div>
+  </section>
+
+  <section id="about" style="background: #111010; color: #fbfaf7; padding: 96px 28px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px; align-items: start;">
+      <div style="display: flex; flex-direction: column; gap: 28px;">
+        <h2 style="margin: 0; font-size: clamp(34px, 4.6vw, 68px); line-height: 0.98; letter-spacing: -0.04em; font-weight: 700; max-width: 18ch;">{{ missionTitle }}</h2>
+        <p style="margin: 0; max-width: 40ch; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.8; letter-spacing: 0.04em; color: rgba(251,250,247,0.6);">{{ missionNote }}</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 18px; max-width: 62ch; font-size: clamp(16px, 1.35vw, 19px); line-height: 1.6;">
+        <p style="margin: 0;">{{ mission1 }}</p>
+        <p style="margin: 0;">{{ mission2 }}</p>
+        <p style="margin: 0;">{{ mission3 }}</p>
+        <p style="margin: 0; color: rgba(251,250,247,0.65);">{{ mission4 }}</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="program" style="padding: 88px 28px; border-bottom: 1px solid rgba(17,16,16,0.12);">
+    <h2 style="margin: 0 0 40px; font-size: clamp(28px, 3.4vw, 48px); line-height: 1; letter-spacing: -0.035em; font-weight: 700;">{{ programTitle }}</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px;">
+      <div style="display: flex; flex-direction: column; gap: 10px; border-top: 2px solid #111010; padding-top: 14px;">
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: rgba(17,16,16,0.5);">01</span>
+        <h3 style="margin: 0; font-size: 22px; letter-spacing: -0.025em; font-weight: 700;">{{ p1t }}</h3>
+        <p style="margin: 0; font-size: 15px; line-height: 1.55; color: rgba(17,16,16,0.7);">{{ p1d }}</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px; border-top: 2px solid #111010; padding-top: 14px;">
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: rgba(17,16,16,0.5);">02</span>
+        <h3 style="margin: 0; font-size: 22px; letter-spacing: -0.025em; font-weight: 700;">{{ p2t }}</h3>
+        <p style="margin: 0; font-size: 15px; line-height: 1.55; color: rgba(17,16,16,0.7);">{{ p2d }}</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px; border-top: 2px solid #111010; padding-top: 14px;">
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: rgba(17,16,16,0.5);">03</span>
+        <h3 style="margin: 0; font-size: 22px; letter-spacing: -0.025em; font-weight: 700;">{{ p3t }}</h3>
+        <p style="margin: 0; font-size: 15px; line-height: 1.55; color: rgba(17,16,16,0.7);">{{ p3d }}</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="support" style="background: oklch(0.62 0.22 145); color: #fff; padding: 88px 28px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 48px; align-items: end;">
+      <h2 style="margin: 0; font-size: clamp(40px, 6.4vw, 100px); line-height: 0.92; letter-spacing: -0.045em; font-weight: 700; max-width: 16ch;">{{ supportTitle }}</h2>
+      <div style="display: flex; flex-direction: column; gap: 24px; max-width: 52ch;">
+        <p style="margin: 0; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.45; letter-spacing: -0.012em;">{{ supportText }}</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <a href="mailto:stichtingprom@gmail.com" style="padding: 15px 24px; border-radius: 3px; background: #111010; color: #fff; font-weight: 600; font-size: 16px;" style-hover="background: #fbfaf7; color: #111010;">{{ donateLong }}</a>
+          <a href="#anbi" style="padding: 15px 24px; border-radius: 3px; border: 1px solid rgba(255,255,255,0.65); color: #fff; font-weight: 600; font-size: 16px;" style-hover="background: rgba(255,255,255,0.15); color: #fff;">{{ anbiCta }}</a>
+        </div>
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.7; letter-spacing: 0.04em; color: rgba(255,255,255,0.85);">IBAN NL10 INGB 0007 8709 05<br>Stichting Prom Art Collective · Amsterdam</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="team" style="padding: 88px 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px 32px; align-items: start;">
+    <div>
+      <h2 style="margin: 0 0 12px; font-size: clamp(28px, 3.4vw, 48px); line-height: 1; letter-spacing: -0.035em; font-weight: 700;">{{ teamTitle }}</h2>
+      <p style="margin: 0; max-width: 34ch; font-size: 15px; line-height: 1.55; color: rgba(17,16,16,0.65);">{{ teamNote }}</p>
+    </div>
+    <div>
+      <h3 style="margin: 0 0 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(17,16,16,0.5);">{{ boardLabel }}</h3>
+      <div style="display: flex; flex-direction: column;">
+        <sc-for list="{{ board }}" as="b" hint-placeholder-count="3">
+          <div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid rgba(17,16,16,0.12); font-size: 16px;">
+            <span style="font-weight: 600;">{{ b.name }}</span>
+            <span style="color: rgba(17,16,16,0.6); text-align: right;">{{ b.role }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div>
+      <h3 style="margin: 0 0 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(17,16,16,0.5);">{{ collectiveLabel }}</h3>
+      <div style="display: flex; flex-direction: column;">
+        <sc-for list="{{ collective }}" as="c" hint-placeholder-count="2">
+          <div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid rgba(17,16,16,0.12); font-size: 16px;">
+            <span style="font-weight: 600;">{{ c.name }}</span>
+            <span style="color: rgba(17,16,16,0.6); text-align: right;">{{ c.role }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="anbi" style="padding: 64px 28px 88px; border-top: 1px solid rgba(17,16,16,0.12); display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px 32px; align-items: start;">
+    <div>
+      <h2 style="margin: 0 0 14px; font-size: clamp(26px, 2.8vw, 40px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 700;">{{ anbiTitle }}</h2>
+      <p style="margin: 0; max-width: 40ch; font-size: 16px; line-height: 1.55; color: rgba(17,16,16,0.68);">{{ anbiText }}</p>
+    </div>
+    <dl style="display: grid; grid-template-columns: max-content 1fr; gap: 10px 24px; margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px;">
+      <dt style="color: rgba(17,16,16,0.5);">KvK</dt><dd style="margin: 0;">78615852</dd>
+      <dt style="color: rgba(17,16,16,0.5);">RSIN</dt><dd style="margin: 0;">8614.71.684</dd>
+      <dt style="color: rgba(17,16,16,0.5);">Adres</dt><dd style="margin: 0;">Achillesstraat 12-2<br>1076 RB Amsterdam</dd>
+      <dt style="color: rgba(17,16,16,0.5);">E-mail</dt><dd style="margin: 0;"><a href="mailto:stichtingprom@gmail.com">stichtingprom@gmail.com</a></dd>
+    </dl>
+    <div style="display: flex; flex-direction: column;">
+      <a href="assets/statuten-prom-art-collective.pdf" target="_blank" style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid rgba(17,16,16,0.12); font-size: 15px; font-weight: 500;">
+        <span>{{ doc1 }}</span>
+        <span style="white-space: nowrap; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(17,16,16,0.5);">PDF ↓</span>
+      </a>
+      <sc-for list="{{ docs }}" as="d" hint-placeholder-count="3">
+        <div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid rgba(17,16,16,0.12); font-size: 15px; color: rgba(17,16,16,0.5);">
+          <span>{{ d.name }}</span>
+          <span style="white-space: nowrap; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;">{{ d.state }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <footer id="contact" style="background: #111010; color: #fbfaf7; padding: 80px 28px 32px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px 32px; padding-bottom: 64px;">
+      <h2 style="margin: 0; grid-column: 1 / -1; font-size: clamp(38px, 6.6vw, 100px); line-height: 0.92; letter-spacing: -0.045em; font-weight: 700;">{{ contactTitle }}</h2>
+      <div style="display: flex; flex-direction: column; gap: 6px; font-size: 17px;">
+        <a href="mailto:stichtingprom@gmail.com" style="font-weight: 600;">stichtingprom@gmail.com</a>
+        <span style="color: rgba(251,250,247,0.6);">{{ stichtingLabel }}</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px; font-size: 17px;">
+        <a href="mailto:prom.hello@gmail.com" style="font-weight: 600;">prom.hello@gmail.com</a>
+        <span style="color: rgba(251,250,247,0.6);">{{ collectiveLabel }}</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px; font-size: 17px; color: rgba(251,250,247,0.6);">
+        <span>Achillesstraat 12-2</span>
+        <span>1076 RB Amsterdam</span>
+        <span>+31 6 47 86 94 96</span>
+      </div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; padding-top: 18px; border-top: 1px solid rgba(251,250,247,0.2); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(251,250,247,0.55);">
+      <span>Stichting Prom Art Collective © 2026</span>
+      <span>KvK 78615852 · stichtingprom.nl · prom.run</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { lang: "en", open: null };
+
+  data(lang) {
+    const en = {
+      nav1: "Work", nav2: "About", langLabel: "NL", donateShort: "Support", donateLong: "Donate", anbiCta: "ANBI details",
+      heroKicker: "Current project · Torino 2026",
+      heroTitle: "Other forms of doing art",
+      heroLede: "Stichting Prom Art Collective funds the non-profit artistic activities of the art collective Prom.",
+      heroSub: "A Dutch foundation without profit motive, founded in Amsterdam in 2020. Each year the collective presents a plan for creation and research; the funds raised go to producing and presenting it.",
+      detoursKicker: "Current project · Torino 2026",
+      detoursIntro: "Two pieces in one evening: Sublunary-superlunary, by the collective, and a scene by Nolwenn Salaün.",
+      labelVenue: "Venue", labelPerformance: "Performance", labelExhibition: "Exhibition", creditsLabel: "Credits",
+      credits: [
+        { role: "Piano", name: "Andrea Bambini" },
+        { role: "Performers", name: "Andrea Bambini, Nolwenn Salaün" },
+        { role: "Voice", name: "Maria Valentina Chirico" },
+        { role: "Reflected voice", name: "Giulia Perracchio" },
+        { role: "Sound engineering", name: "Tommaso Massimiliano Alfì" },
+        { role: "DOP and lighting", name: "Luca Pescaglini" },
+        { role: "Make-up", name: "Giulia Bussone" }
+      ],
+      workTitle: "Selected Projects", workHint: "Select a project to open",
+      projects: [
+        {
+          id: "ritual", title: "The Simulated Ritual", meta: "4K video and quadraphonic sound · 2025 · Sala de Arte Joven, Madrid",
+          images: [
+            { src: "assets/ritual-install.png", alt: "The Simulated Ritual, installation view at Sala de Arte Joven, Madrid" },
+            { src: "assets/ritual-mirror.png", alt: "The Simulated Ritual, still" },
+            { src: "assets/ritual-portrait.png", alt: "The Simulated Ritual, still" }
+          ],
+          paras: [
+            { text: "This project explores intercultural translations and their repercussions on ritual practices in the Spanish Peninsula. In the final installation, audiovisual testimony is presented with considerable artificiality. The work oscillates between cinematic language and visual ethnography to create a tension, inviting the visitor to question the reliability of what is being told." },
+            { text: "The sense of ambiguity is reinforced by a quadraphonic soundtrack created by composer and music theorist Lee Fraser (London, 1981). His acousmatic composition, based on psychoacoustic techniques and spectralism, amplifies this alienating experience." }
+          ],
+          notes: [
+            { text: "4K digital video and quadraphonic sound. Madrid, Spain, 2025." },
+            { text: "The Simulated Ritual in Caja de Resonancia, curated by Isabella Lenzi." },
+            { text: "Sala de Arte Joven, Madrid, 2025." }
+          ],
+          linkUrl: "https://youtu.be/oONqtwZREds", linkLabel: "Watch the video ↗"
+        },
+        {
+          id: "lecture", title: "Preliminary Notes for the Analysis of a Simulated Ritual", meta: "Lecture performance · 2025 · Museo Nacional de Ciencias Naturales, Madrid",
+          images: [
+            { src: "assets/lecture-room.png", alt: "Lecture at the Real Gabinete de Historia Natural, Madrid" },
+            { src: "assets/lecture-ramble.png", alt: "Charlotte Ramble delivering the lecture" }
+          ],
+          paras: [
+            { text: "A lecture within the project The Simulated Ritual, performed by Charlotte Ramble at the Museo Nacional de Ciencias Naturales. Madrid, Spain, 2025." },
+            { text: "The performance at the Real Gabinete de Historia Natural explored the use of tradition in contemporary art through a lecture. Their interpretation featured Charlotte Ramble, a French anthropologist from the University of Cambridge, who presented a series of theoretical imagination exercises, as well as an analytical description of the ritual exhibited in the Sala de Arte Joven during the Circuitos exhibition." },
+            { text: "The event, a piece conceived specifically for this space, invited the audience to reflect on the naturalization of genealogies, the problem of causality, and the normative force that customs effectively uphold." }
+          ],
+          notes: [
+            { text: "Performed by Charlotte Ramble." },
+            { text: "Real Gabinete de Historia Natural, Museo Nacional de Ciencias Naturales." },
+            { text: "Madrid, Spain, 2025." }
+          ],
+          linkUrl: null, linkLabel: null
+        },
+        {
+          id: "if", title: "Intermittent Fevers", meta: "Video-performance and publication · 2023 · OT301, Amsterdam",
+          images: [
+            { src: "assets/if-still-1.png", alt: "Intermittent Fevers, still from the video-performance" },
+            { src: "assets/if-still-2.png", alt: "Intermittent Fevers, still from the video-performance" },
+            { src: "assets/if-still-3.png", alt: "Intermittent Fevers, still from the video-performance" },
+            { src: "assets/intermittent-cover.jpg", alt: "Intermittent Fevers, publication cover" },
+            { src: "assets/intermittent-spread.jpg", alt: "Intermittent Fevers, interior spread" }
+          ],
+          paras: [
+            { text: "A video performance that delves into the intersection of pandemics, colonialism and gendered perspectives on scientific themes." },
+            { text: "Prom presents Federico Pozuelo & Javier Ruiz’s latest work, Intermittent Fevers, a live show in three acts that explores the social history of malaria across twentieth-century Europe. Starting with Amsterdam in 1923 and ending in Rome in 1947, the video-performance offers snippets of the Western underbelly." },
+            { text: "Federico and Javier mix live-action footage shot in Tuscany with sound recordings set in Amsterdam to explore how different Western societies employed this health emergency for local political purposes. The piece is constructed using tropes from radio-drama and theatrical period pieces, employing Italian and English." },
+            { text: "The show is followed by a presentation of their publication. This book, edited by Federico & Javier, includes texts by Juan Arturo García (Mexico), Alessandra Franetovich (Italy), and Isadora P. Neves Marques (Portugal). The volume collects visual essays, poems, and critical texts that investigate the idea of malaria and pandemics, fascism, and gendered perspectives on scientific themes." }
+          ],
+          notes: [
+            { text: "Thirty-five minutes, 16:9, Full HD, stereo sound. 2023." },
+            { text: "Performed at OT301, Amsterdam." },
+            { text: "Music and sound interventions by Maria Virgin." },
+            { text: "Supported by Amsterdams Fonds voor de Kunst (AFK)." }
+          ],
+          linkUrl: "https://youtu.be/y1UBUk0k8tk", linkLabel: "Watch an excerpt from a live performance ↗"
+        },
+        {
+          id: "once", title: "Once and for all", meta: "HD video · 2022 -2023 · parco arte vivente · turin",
+          images: [
+            { src: "assets/once-children.png", alt: "Once and for all, still" },
+            { src: "assets/once-marsh.png", alt: "Once and for all, still" },
+            { src: "assets/once-book.png", alt: "Once and for all, still" },
+            { src: "assets/once-man.png", alt: "Once and for all, still" }
+          ],
+          paras: [
+            { text: "“Once and for all” is an experimental video, part of the research-based project \"Intermittent Fevers\". The film, shot in Tuscany in 2021, provides a narrative approach to the social history of malaria under Fascism, exploring the relationships between the Dutch pharmacological cartels and the Italian nation." },
+            { text: "This story larger than individuals appears through the dialogues of unassuming characters and children. It traces competing models of modernity (liberal, fascist, capitalist), showing how these narratives continue to be present in today’s Italian landscapes." }
+          ],
+          notes: [
+            { text: "HD video, 2022. 00h 20m 09s." },
+            { text: "Shot in Tuscany, 2021." },
+            { text: "Presented at Teatrum Botanicum, Parco Arte Vivente. Turin 2023" }
+          ],
+          linkUrl: null, linkLabel: null
+        },
+        {
+          id: "nft", title: "NFT BoR", meta: "Performance · 2022 · W139, Amsterdam",
+          images: [
+            { src: "assets/nft-bor-1.jpg", alt: "NFT BoR, pop-up NFT Resistance Bank at W139, Amsterdam" },
+            { src: "assets/nft-bor-2.jpg", alt: "NFT BoR, performance by Amanda Payne at W139, Amsterdam" }
+          ],
+          paras: [
+            { text: "The performance carried out at W139 consisted of the opening of a physical pop-up bank “NFT Resistance Bank”. This pop-up office was designed as a space for dialogue with other art makers in the Amsterdam area to build a community in which profit is a collective concern, an alternative to the “tech-bro” dream of the NFT world”." }
+          ],
+          notes: [
+            { text: "" },
+            { text: "Performer: Amanda Payne." },
+            { text: "W139, Amsterdam, The Netherlands. 2022." }
+          ],
+          linkUrl: null, linkLabel: null
+        },
+        {
+          id: "bor", title: "Bank of Resistance", meta: "2021 · De Appel, Amsterdam",
+          images: [],
+          paras: [
+            { text: "In response to Masha Domracheva’s initiative, we decided to experiment with the possibilities of the blockchain technology for the support of the art community. “Future Everyday Life” addressed the precarity of artistic communities in Amsterdam and their role in the mechanisms of real estate." },
+            { text: "Our aim here is was to investigate the potential of marketing tools outside of their everyday logic. In particular, since these systems are often used for individual gain, we asked ourselves: “What would it look like if this technology supported collective objectives?”" }
+          ],
+          notes: [
+            { text: "2021." },
+            { text: "De Appel, Amsterdam, The Netherlands." },
+            { text: "Within Future Everyday Life, initiated by Masha Domracheva." }
+          ],
+          linkUrl: null, linkLabel: null
+        },
+        {
+          id: "pr", title: "Prom.run Issue 1", meta: "Magazine · 2019 · self-published",
+          images: [
+            { src: "assets/promrun-main.jpg", alt: "Prom.run issue one, embossed cover detail" },
+            { src: "assets/promrun-cover.png", alt: "Prom.run issue one, cover" },
+            { src: "assets/promrun-editorial.png", alt: "Prom.run issue one, editorial spread" },
+            { src: "assets/promrun-claramonte.png", alt: "Prom.run issue one, essay by Jordi Claramonte" },
+            { src: "assets/promrun-interview.png", alt: "Prom.run issue one, interview spread" }
+          ],
+          paras: [
+            { text: "The first issue of Prom.run, a magazine for materials the collective wanted to throw into the world. It began from an admitted lack of coupling to the usual artistic circuits, and from a habit already in place: members sending each other things to read under the subject line ‘Hey, check this out!’." },
+            { text: "The issue recovers materials and ideas from the collective’s time in Madrid, the city where Prom met. It gathers translations, interviews with people working there since the 1990s, and a brief research work — with cultural policy and the ‘fabric’ of the arts in Spain as recurring subjects." },
+            { text: "Contents include Jordi Claramonte’s essay Noticing the Decoupling in 1952’s High Noon, a conversation with Curro Aix on the commons and collective attribution, and a closing text by Tomás Ruiz-Rivas on the state use of contemporary art as propaganda." }
+          ],
+          notes: [
+            { text: "Self-funded." },
+            { text: "Circulated in the Netherlands, Spain and Italy." }
+          ],
+          linkUrl: "https://www.prom.run", linkLabel: "prom.run ↗"
+        },
+        {
+          id: "oil", title: "Orientation - Induction - Launch", meta: "video series · 2018 · Radial Gallery, New York",
+          images: [
+            { src: "assets/oil-environment.png", alt: "Orientation - Induction - Launch, 3D environment on green screen" },
+            { src: "assets/oil-form.png", alt: "Orientation - Induction - Launch, 3D form on green screen" },
+            { src: "assets/oil-avatar.png", alt: "Orientation - Induction - Launch, digital avatar composited on green screen" }
+          ],
+          paras: [
+            { text: "Orientation - Induction - Launch is a three-episode video trilogy by the Prom collective, presented at Radial Gallery (New York), a virtual gallery curated by Deborah Levy. The trilogy draws on fleeting images connected to space exploration, health, and new folk-knowledge around allegedly scientific genetic studies. Federico Pozuelo built the 3D environments used across all three episodes — including sourced NASA 3D assets and digital avatars — composited with live-action/green-screen footage." }
+          ],
+          notes: [
+            { text: "2018 · HD video trilogy, ~4 min per episode." },
+            { text: "Commissioned by Radial Gallery (New York), curated by Deborah Levy." },
+            { text: "Released monthly online, screenable as a museum installation." }
+          ],
+          linkUrl: null, linkLabel: null
+        }
+      ],
+      missionTitle: "Other forms of doing art",
+      missionNote: "From the Beleidsplan of Stichting Prom Art Collective",
+      mission1: "Art-makers can approach their place in society in many different ways, but two strategies are the most common. Some artists take the commercial path and create works expecting to be part of one or more markets, of being bought and sold. Others take the institutional way and tailor their work to specific players in the artworld (for example, to the external program of a national museum).",
+      mission2: "We believe that there are other ways to produce art in a society and they are also worth exploring. Our organisation aims to find ways to self-manage art-making without depending solely on commodity-based circuits and traditional institutions.",
+      mission3: "In the following years, we will achieve this goal through an annual production program that contributes to its context: the Netherlands, Europe, and international artworlds.",
+      mission4: "The collective Prom was founded in Amsterdam in autumn 2017. In 2020 the Stichting came into being to fund its non-profit artistic projects and to build a yearly cultural program of shows, screenings and other manifestations in the Netherlands.",
+      programTitle: "The yearly cycle",
+      p1t: "Publication", p1d: "An issue of Prom.run: a physical journal in English with original texts and translated material previously unknown to English-speaking audiences.",
+      p2t: "Production", p2d: "A video-art piece and installation, or another form of collaborative art-making. Production always follows a collaboration format.",
+      p3t: "Presentation", p3d: "Events that bring the projects to different audiences, from specialised art scenes to film festivals, exhibitions and workshops.",
+      supportTitle: "Fund the next production",
+      supportText: "Donations go directly into art production, the magazine and the yearly program in the Netherlands. The board is unremunerated.",
+      teamTitle: "Board and collective",
+      teamNote: "The board of the foundation is unremunerated. The annual plan and budget are presented by the collective to the board for approval.",
+      boardLabel: "Board / Bestuur", collectiveLabel: "Collective Prom",
+      board: [
+        { name: "Barbara S. Krulik", role: "Chairwoman" },
+        { name: "Martín Alexandre Alonso Iglesias", role: "Secretary" },
+        { name: "Vacant", role: "Treasurer" }
+      ],
+      collective: [
+        { name: "Federico Pozuelo", role: "Visual artist" },
+        { name: "Javier Ruiz del Río", role: "Anthropologist, visual artist" }
+      ],
+      anbiTitle: "ANBI and official documents",
+      anbiText: "Stichting Prom Art Collective is registered in the Netherlands. The documents required for ANBI status are published here.",
+      doc1: "Statuten / Articles of association",
+      docs: [
+        { name: "Beleidsplan 2025–2029", state: "on request" },
+        { name: "Annual report", state: "in preparation" },
+        { name: "Annual accounts", state: "in preparation" }
+      ],
+      contactTitle: "Get in touch", stichtingLabel: "Foundation"
+    };
+
+    const nl = Object.assign({}, en, {
+      nav1: "Werk", nav2: "Over", langLabel: "EN", donateShort: "Steun", donateLong: "Doneren", anbiCta: "ANBI-gegevens",
+      heroKicker: "Actueel project · Turijn 2026",
+      heroTitle: "Andere manieren van kunst maken",
+      heroLede: "Stichting Prom Art Collective financiert de artistieke activiteiten zonder winstoogmerk van het kunstcollectief Prom.",
+      heroSub: "Een Nederlandse stichting zonder winstoogmerk, in 2020 opgericht in Amsterdam. Elk jaar presenteert het collectief een plan voor creatie en onderzoek; de opgehaalde middelen gaan naar de productie en presentatie daarvan.",
+      detoursKicker: "Actueel project · Turijn 2026",
+      detoursIntro: "Twee werken op één avond: Sublunary-superlunary, van het collectief, en een scène van Nolwenn Salaün.",
+      labelVenue: "Locatie", labelPerformance: "Performance", labelExhibition: "Tentoonstelling",
+      credits: [
+        { role: "Piano", name: "Andrea Bambini" },
+        { role: "Performers", name: "Andrea Bambini, Nolwenn Salaün" },
+        { role: "Stem", name: "Maria Valentina Chirico" },
+        { role: "Weerkaatste stem", name: "Giulia Perracchio" },
+        { role: "Sound engineering", name: "Tommaso Massimiliano Alfì" },
+        { role: "Camera en licht", name: "Luca Pescaglini" },
+        { role: "Make-up", name: "Giulia Bussone" }
+      ],
+      workTitle: "Geselecteerd werk", workHint: "Kies een project om te openen",
+      missionTitle: "Andere manieren van kunst maken",
+      missionNote: "Uit het beleidsplan van Stichting Prom Art Collective",
+      mission1: "Kunstenaars kunnen hun plaats in de samenleving op veel manieren benaderen, maar twee strategieën komen het vaakst voor. Sommige kunstenaars kiezen de commerciële weg en maken werk dat deel wordt van een of meer markten, om gekocht en verkocht te worden. Anderen kiezen de institutionele weg en stemmen hun werk af op specifieke spelers in de kunstwereld (bijvoorbeeld op het buitenprogramma van een nationaal museum).",
+      mission2: "Wij geloven dat er andere manieren zijn om kunst te maken in een samenleving en dat die het verkennen waard zijn. Onze organisatie zoekt naar vormen van zelfbeheer in het maken van kunst, zonder uitsluitend afhankelijk te zijn van marktcircuits en traditionele instellingen.",
+      mission3: "De komende jaren bereiken we dit doel met een jaarlijks productieprogramma dat bijdraagt aan zijn context: Nederland, Europa en de internationale kunstwereld.",
+      mission4: "Het collectief Prom werd in het najaar van 2017 in Amsterdam opgericht. In 2020 ontstond de stichting om zijn artistieke projecten zonder winstoogmerk te financieren en een jaarlijks cultureel programma van tentoonstellingen, screenings en andere manifestaties in Nederland op te bouwen.",
+      programTitle: "De jaarlijkse cyclus",
+      p1t: "Publicatie", p1d: "Een nummer van Prom.run: een fysiek tijdschrift in het Engels met originele teksten en vertaald materiaal dat voor Engelstalig publiek nog onbekend is.",
+      p2t: "Productie", p2d: "Een video-kunstwerk en installatie, of een andere vorm van collectief kunstmaken. Productie gebeurt altijd in samenwerking.",
+      p3t: "Presentatie", p3d: "Evenementen die de projecten naar verschillende publieken brengen: van gespecialiseerde kunstscenes tot filmfestivals, tentoonstellingen en workshops.",
+      supportTitle: "Financier de volgende productie",
+      supportText: "Donaties gaan direct naar kunstproductie, het tijdschrift en het jaarprogramma in Nederland. Het bestuur is onbezoldigd.",
+      teamTitle: "Bestuur en collectief",
+      teamNote: "Het bestuur van de stichting is onbezoldigd. Het jaarplan en de begroting worden door het collectief ter goedkeuring aan het bestuur voorgelegd.",
+      boardLabel: "Bestuur", collectiveLabel: "Collectief Prom",
+      board: [
+        { name: "Barbara S. Krulik", role: "Voorzitter" },
+        { name: "Martín Alexandre Alonso Iglesias", role: "Secretaris" },
+        { name: "Vacant", role: "Penningmeester" }
+      ],
+      collective: [
+        { name: "Federico Pozuelo", role: "Beeldend kunstenaar" },
+        { name: "Javier Ruiz del Río", role: "Antropoloog, beeldend kunstenaar" }
+      ],
+      anbiTitle: "ANBI en officiële documenten",
+      anbiText: "Stichting Prom Art Collective is ingeschreven in Nederland. De documenten die voor de ANBI-status vereist zijn, worden hier gepubliceerd.",
+      doc1: "Statuten",
+      docs: [
+        { name: "Beleidsplan 2025–2029", state: "op aanvraag" },
+        { name: "Jaarverslag", state: "in voorbereiding" },
+        { name: "Jaarrekening", state: "in voorbereiding" }
+      ],
+      contactTitle: "Neem contact op", stichtingLabel: "Stichting"
+    });
+
+    const dict = lang === "nl" ? nl : en;
+    if (lang === "nl") {
+      dict.projects = en.projects.map(p => {
+        const t = {
+          ritual: { meta: "4K-video en quadrafonisch geluid · 2025 · Sala de Arte Joven, Madrid" },
+          lecture: { meta: "Lezing · 2025 · Museo Nacional de Ciencias Naturales, Madrid" },
+          if: { meta: "Videoperformance en publicatie · 2023 · OT301, Amsterdam" },
+          once: { meta: "HD-video · 2022 · 20 min 09 s" },
+          nft: { meta: "Performance · 2022 · W139, Amsterdam" },
+          pr: { meta: "Tijdschrift · 2019 · eigen uitgave" },
+          oil: { meta: "HD-videotrilogie · 2018 · Radial Gallery, New York" }
+        }[p.id];
+        return Object.assign({}, p, t);
+      });
+    }
+    return dict;
+  }
+
+  renderVals() {
+    const d = this.data(this.state.lang);
+    const projects = d.projects.map((p, i) => {
+      const open = this.state.open === p.id;
+      return Object.assign({}, p, {
+        open,
+        hasImages: p.images.length > 0,
+        imageCount: p.images.length + " " + (this.state.lang === "nl" ? "beelden" : "images"),
+        num: String(i + 1).padStart(2, "0"),
+        sign: open ? "−" : "+",
+        toggle: () => this.setState(s => ({ open: s.open === p.id ? null : p.id }))
+      });
+    });
+    return Object.assign({}, d, {
+      scrollHint: this.state.lang === "nl" ? "scroll horizontaal" : "scroll sideways",
+      projects,
+      toggleLang: () => this.setState(s => ({ lang: s.lang === "nl" ? "en" : "nl" }))
+    });
+  }
+}
+</script>
+</body>
+</html>
